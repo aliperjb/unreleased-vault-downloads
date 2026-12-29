@@ -321,6 +321,15 @@
       <p class="req">macOS 10.13 or later. The app isn't signed with an Apple certificate, so the
         first launch needs a one-time approval in System Settings — see below.</p>
     </div>
+    <div class="card" style="grid-column:1/-1">
+      <div class="os"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.5" r="1.6"/></svg></div>
+      <h3>After the free trial</h3><p class="ver">Free to try · then a one-time license</p>
+      <a class="btn btn-primary" href="#" id="dlLic" style="visibility:hidden">Get a license</a>
+      <p class="req">Every download works free for your first <b>2 hours</b> (from the moment you
+        first open the app). When the trial ends, paste your license key into the app to unlock it
+        for good — no subscription, one payment, works offline. Your saved MP3s are always yours
+        either way.</p>
+    </div>
   </div>
 </div></section>
 
@@ -397,11 +406,32 @@
   /* Drop your own download URLs in here once the files are hosted (GitHub Releases works well). */
   var LINKS = {
     windows: "https://github.com/aliperjb/unreleased-vault-downloads/releases/latest/download/Unreleased-Vault-Setup.exe",
-    mac:     "https://github.com/aliperjb/unreleased-vault-downloads/releases/latest/download/Unreleased-Vault-apple-silicon.dmg"
+    mac:     "https://github.com/aliperjb/unreleased-vault-downloads/releases/latest/download/Unreleased-Vault-apple-silicon.dmg",
+    license: "https://pertikid.gumroad.com/l/nhicva"
   };
   (function () {
     var map = [[document.getElementById("dlWin"), LINKS.windows, "Windows download"],
                [document.getElementById("dlMac"), LINKS.mac, "Mac disk image"]];
+    var lic = document.getElementById("dlLic");
+    if (lic) {
+      if (LINKS.license) {
+        lic.style.visibility = "";
+        lic.setAttribute("href", LINKS.license);
+        lic.setAttribute("target", "_blank");
+        lic.setAttribute("rel", "noopener");
+      } else {
+        lic.addEventListener("click", function (e) {
+          e.preventDefault();
+          var p = lic.parentElement.querySelector(".req");
+          if (p && !p.dataset.licsaid) {
+            p.dataset.licsaid = "1";
+            p.innerHTML = "<b style='color:#f0c893'>The store isn't connected yet.</b> " +
+              "Trials and keys already work inside the app — this button goes live when the " +
+              "Gumroad link is added here.";
+          }
+        });
+      }
+    }
     map.forEach(function (row) {
       var el = row[0], url = row[1], what = row[2];
       if (!el) return;
